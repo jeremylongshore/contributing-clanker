@@ -84,7 +84,7 @@ populated by `@researcher` from heuristics:
 - High: repo has closed-as-spam PRs from AI tools, or `CONTRIBUTING.md`
   contains explicit anti-AI language, or maintainer comments name
   "hallucinated" / "ai slop" in closed PRs
-- Medium: repo has `claude[bot]` / `coderabbitai[bot]` review noise
+- Medium: repo has `claude[bot]` / third-party review-bot noise
   without human maintainer engagement on AI-disclosed PRs
 - Low / Unknown: default
 

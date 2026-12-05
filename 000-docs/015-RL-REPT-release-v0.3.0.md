@@ -84,5 +84,5 @@ git revert 1a7416c && git push origin master
 ## Post-Release Checklist
 
 - [ ] Confirm tomorrow's 6:45am recap email fires from cron (first unattended run)
-- [ ] Watch for Greptile App swap reaching this repo → remove `.coderabbit.yaml`
+- [x] Owner directive (Dec 2026): removed third-party automated PR review config; policy in CLAUDE.md
 - [ ] Phase-2 plugin packaging (`bin/release-plugin.sh 0.3.0`) remains deferred pending prioritization

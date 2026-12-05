@@ -1,8 +1,7 @@
 name: ci
 
-# Deterministic correctness gates — the lane the AI PR reviewer (CodeRabbit
-# today; Greptile once the estate-wide App swap reaches this repo)
-# and CodeQL (security/SAST) do NOT cover. shellcheck lints all bash; bats runs
+# Deterministic correctness gates — the lane CodeQL (security/SAST) does NOT
+# cover. shellcheck lints all bash; bats runs
 # the repo's 67-gate unit suite (305 cases). This closes the "no CI" gap from
 # the 2026-06-17 /audit-tests. (The L4 regression suites are dev-env integration
 # tests run via pre-commit/local — see the note below the bats job.)
@@ -56,6 +55,6 @@ jobs:
   # deployed user-override gate dir (~/.contribute-system/gates/ with its own
   # lib/preamble.sh). Per tests/TESTING.md they run as the pre-commit gate +
   # locally, where that environment exists. The portable correctness signal in
-  # CI is the bats unit suite over all 67 gates above; security is
-  # CodeQL; review is the AI PR reviewer. Re-add a regression job only after the suites are
+  # CI is the bats unit suite over all 67 gates above; security is CodeQL.
+  # Re-add a regression job only after the suites are
   # refactored to provision their own clones/override-dir in a clean runner.

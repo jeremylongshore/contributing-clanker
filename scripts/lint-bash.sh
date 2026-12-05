@@ -19,6 +19,15 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# Fail closed if a removed third-party review config file is reintroduced.
+shopt -s nullglob
+forbidden_review_configs=( "$REPO_ROOT"/.coderabbit.* )
+shopt -u nullglob
+if (( ${#forbidden_review_configs[@]} > 0 )); then
+  echo "forbidden review config present (remove .coderabbit.*): ${forbidden_review_configs[*]}" >&2
+  exit 1
+fi
 SCRIPTS_DIR="${CONTRIB_SCRIPTS_DIR:-$REPO_ROOT/skills/contribute/scripts}"
 
 if [[ ! -d "$SCRIPTS_DIR" ]]; then
