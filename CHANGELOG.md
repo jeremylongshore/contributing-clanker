@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- CodeRabbit configuration and references per owner directive (Dec 2026);
+  independent review policy documented in `CLAUDE.md`.
+
 ### Fixed
 
 - C42 (local resource budget) now scans shipped Perl runtime helpers, selected by

@@ -175,7 +175,7 @@ CI (runs on every PR to `master` + pushes to `master`):
 | `.github/workflows/ci.yml` | `shellcheck`, `bats` | static analysis of the gate scripts + the 276-case bats suite (51 gates + reporters) |
 | `.github/workflows/codeql.yml` | CodeQL | security scanning |
 
-PR review is **CodeRabbit** (`.coderabbit.yaml`) — switched off Gemini Code Assist in PR #56. Estate-wide policy (2026-06-23) moved AI PR review to **Greptile**; `.coderabbit.yaml` gets removed when the GitHub App swap reaches this repo. Until then CodeRabbit still reviews PRs here. The deterministic gate is the two CI workflows above, unchanged by the bot transition.
+Independent code review is mandatory, performed by approved coding agents and appropriate independent engineering specialists, with existing CI, security scanning, acceptance gates and merge controls intact. Do not add another third-party automated review service without explicit owner authorization. The deterministic merge gates are the two CI workflows above.
 
 ```bash
 # Unit tests (bats — 276 cases = 262 gate cases [51 files, one per gate, phases A–G] + 14 reporter cases [dashboard, daily recap])

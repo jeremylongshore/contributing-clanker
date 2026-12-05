@@ -275,8 +275,8 @@ if [[ -n "$RECENT_PR" ]] ; then
     --jq '([.reviews[].author.login] + [.comments[].author.login]) | unique' 2>/dev/null)
   if [[ -n "$REVIEWERS" ]] ; then
     while read -r LOGIN ; do
-      # Bot heuristic: ends in -bot, starts with app/, contains "bot" or "copilot" or "greptile" or "coderabbit" or "renovate" or "dependabot"
-      if /usr/bin/echo "$LOGIN" | /usr/bin/grep -qiE 'bot$|^app/|copilot|greptile|coderabbit|renovate|dependabot|github-actions|deploy-status' ; then
+      # Bot heuristic: ends in -bot, starts with app/, contains "bot" or "copilot" or "greptile" or "renovate" or "dependabot"
+      if /usr/bin/echo "$LOGIN" | /usr/bin/grep -qiE 'bot$|^app/|copilot|greptile|renovate|dependabot|github-actions|deploy-status' ; then
         REVIEW_BOTS+=("$LOGIN")
       fi
     done < <(/usr/bin/echo "$REVIEWERS" | jq -r '.[]')

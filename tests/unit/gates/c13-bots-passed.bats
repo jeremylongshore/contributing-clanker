@@ -14,7 +14,7 @@ setup() {
 repo: example-org/example-repo
 default_branch: main
 review_bots:
-  - coderabbitai
+  - copilot
   - greptile-apps
 ---
 body
@@ -37,13 +37,13 @@ teardown() {
 }
 
 @test "PASS when every required bot has engaged on the PR" {
-  setup_mock_gh 'coderabbitai,greptile-apps,octocat'
+  setup_mock_gh 'copilot,greptile-apps,octocat'
   run_gate "$GATE" "$CANDIDATE" "$BOTS_DOSSIER" "flip-to-ready"
   assert_severity "PASS"
 }
 
 @test "WARN when a required bot has not yet engaged" {
-  setup_mock_gh 'coderabbitai,octocat'
+  setup_mock_gh 'copilot,octocat'
   run_gate "$GATE" "$CANDIDATE" "$BOTS_DOSSIER" "flip-to-ready"
   assert_severity "WARN"
 }
@@ -51,7 +51,7 @@ teardown() {
 @test "SKIP when candidate has no pr_number" {
   NOPR=$(mktemp)
   printf -- '---\nrepo: example-org/example-repo\nissue_number: 42\nstatus: working\n---\nbody\n' > "$NOPR"
-  setup_mock_gh 'coderabbitai,greptile-apps'
+  setup_mock_gh 'copilot,greptile-apps'
   run_gate "$GATE" "$NOPR" "$BOTS_DOSSIER" "flip-to-ready"
   assert_severity "SKIP"
   rm -f "$NOPR"

@@ -443,7 +443,7 @@ patterns above. Use as a checklist before clicking "Create pull request":
        (generated material, not engineered code)
 3. ☐ AI co-author lines on every commit (Claude / Jules / Codex / etc.)
 4. ☐ Author has 0 prior merges in the target repo
-5. ☐ Bot reviews (CodeRabbit, Claude, Gemini) dominate the review pane;
+5. ☐ Bot reviews (Claude, Gemini, other third-party review bots) dominate the review pane;
        human maintainers are absent or one-line dismissive
 6. ☐ PR body includes "decide" / "let me know" / "your call" /
        "agent operating route" / "happy to do whatever you prefer"
